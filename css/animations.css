@@ -1,0 +1,130 @@
+/* ============ KEYFRAMES ============ */
+@keyframes maskUp {
+  from { transform: translateY(112%); }
+  to   { transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes petalFall {
+  0%   { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
+  8%   { opacity: .55; }
+  50%  { transform: translate3d(3.5vw, 46vh, 0) rotate(160deg); }
+  92%  { opacity: .4; }
+  100% { transform: translate3d(-2vw, 104vh, 0) rotate(330deg); opacity: 0; }
+}
+@keyframes marqueeX {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes cueBounce {
+  0%, 100% { transform: translateY(0); opacity: .85; }
+  50%      { transform: translateY(7px); opacity: .4; }
+}
+@keyframes monoSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes checkPop {
+  0%   { transform: scale(0); opacity: 0; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ============ SCROLL REVEALS ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal .stagger > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in .stagger > *:nth-child(1) { opacity: 1; transform: none; transition-delay: .05s; }
+.reveal.in .stagger > *:nth-child(2) { opacity: 1; transform: none; transition-delay: .15s; }
+.reveal.in .stagger > *:nth-child(3) { opacity: 1; transform: none; transition-delay: .25s; }
+.reveal.in .stagger > *:nth-child(4) { opacity: 1; transform: none; transition-delay: .35s; }
+
+/* ============ LANDING MASKED LINES ============ */
+#landing .line { display: block; overflow: hidden; }
+#landing .line-in {
+  display: block;
+  transform: translateY(112%);
+  animation: maskUp 1.05s cubic-bezier(.22,1,.36,1) forwards;
+}
+#landing .line:nth-child(1) .line-in { animation-delay: .35s; }
+#landing .line:nth-child(2) .line-in { animation-delay: .5s; }
+#landing .line:nth-child(3) .line-in { animation-delay: .65s; }
+#landing .fade-load {
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(.22,1,.36,1) forwards;
+}
+#landing .d1 { animation-delay: .15s; }
+#landing .d2 { animation-delay: .95s; }
+#landing .d3 { animation-delay: 1.15s; }
+#landing .d4 { animation-delay: 1.35s; }
+
+#landing {
+  transition: transform 1.05s cubic-bezier(.7,0,.25,1), opacity 1.05s ease;
+}
+#landing.leave {
+  transform: translateY(-100%);
+  opacity: .98;
+  pointer-events: none;
+}
+
+/* ============ PETALS ============ */
+.petals { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.petal {
+  position: absolute;
+  top: -4vh;
+  width: 12px; height: 12px;
+  background: var(--color-dusty-rose);
+  border-radius: 62% 38% 62% 38% / 55% 45% 55% 45%;
+  opacity: 0;
+  animation: petalFall linear infinite;
+}
+.petal:nth-child(1) { left: 8%;  animation-duration: 17s; animation-delay: 0s;   }
+.petal:nth-child(2) { left: 24%; animation-duration: 22s; animation-delay: 4s;  width: 9px; height: 9px; background: var(--color-gold-light); }
+.petal:nth-child(3) { left: 46%; animation-duration: 19s; animation-delay: 9s;  }
+.petal:nth-child(4) { left: 63%; animation-duration: 24s; animation-delay: 2s;  width: 8px; height: 8px; background: var(--color-blush); }
+.petal:nth-child(5) { left: 78%; animation-duration: 18s; animation-delay: 7s;  }
+.petal:nth-child(6) { left: 90%; animation-duration: 26s; animation-delay: 12s; width: 10px; height: 10px; background: var(--color-gold-light); }
+
+/* ============ MARQUEE ============ */
+.marquee-track {
+  display: flex;
+  align-items: baseline;
+  gap: 3.2rem;
+  width: max-content;
+  animation: marqueeX 46s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ============ SCROLL CUE ============ */
+#scrollCue .cue-arrow { animation: cueBounce 2.1s ease-in-out infinite; }
+
+/* ============ MONO BADGE RING ============ */
+#monoBadge .ring { transform-origin: 50% 50%; animation: monoSpin 26s linear infinite; }
+
+/* ============ SUCCESS CHECK ============ */
+.success .check { animation: checkPop .6s cubic-bezier(.22,1,.36,1) both; }
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal, .reveal .stagger > * { opacity: 1 !important; transform: none !important; }
+  .petals { display: none; }
+}

@@ -1,0 +1,11 @@
+ADD YOUR OWN WEDDING MUSIC
+
+1. Copy an audio file you are allowed to use into this folder.
+2. Rename the file exactly: your-song.mp3
+3. Keep it in this folder: assets/audio/your-song.mp3
+4. Commit/upload it to GitHub with the rest of the website.
+5. Open the published invitation and click OPEN INVITATION. The music should start; use the floating Play/Pause music button to control it.
+
+MP3 is recommended. If your audio file is a different format, convert it to MP3 or change the source path and type in index.html.
+
+Note: do not upload copyrighted music unless you have permission to use it. Browsers may block autoplay until a visitor clicks the invitation.
