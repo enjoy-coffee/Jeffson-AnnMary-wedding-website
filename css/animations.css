@@ -52,6 +52,8 @@
 .reveal.in .stagger > *:nth-child(2) { opacity: 1; transform: none; transition-delay: .15s; }
 .reveal.in .stagger > *:nth-child(3) { opacity: 1; transform: none; transition-delay: .25s; }
 .reveal.in .stagger > *:nth-child(4) { opacity: 1; transform: none; transition-delay: .35s; }
+.reveal.in .stagger > *:nth-child(5) { opacity: 1; transform: none; transition-delay: .45s; }
+.reveal.in .stagger > *:nth-child(6) { opacity: 1; transform: none; transition-delay: .55s; }
 
 /* ============ LANDING MASKED LINES ============ */
 #landing .line { display: block; overflow: hidden; }
